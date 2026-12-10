@@ -7,6 +7,7 @@ import { CardList } from '../../components/card-list/card-list.js';
 export class MainView extends AbstractView {
     state = {
         list: [],
+        numFound: 0,
         loading: false,
         searchQuery: undefined,
         offset: 0,
@@ -19,6 +20,7 @@ export class MainView extends AbstractView {
         this.state.offset = 0;
         this.state.loading = false;
         this.state.list = [];
+        this.state.numFound = 0;
         this.setTitle('Поиск книг');
     }
 
@@ -36,6 +38,8 @@ export class MainView extends AbstractView {
                 this.state.offset,
             );
             this.state.loading = false;
+            console.log(data);
+            this.state.numFound = data.numFound;
             this.state.list = data.docs;
         }
         if (path === 'list' || path === 'loading') {
@@ -45,7 +49,7 @@ export class MainView extends AbstractView {
 
     async loadList(q, offset) {
         const res = await fetch(
-            `https://openlibrary.org/search.json?q=${q}&offset=${offset}`,
+            `https://openlibrary.org/search.json?q=${q}&offset=${offset}&fields=*`,
         );
         return res.json();
     }
